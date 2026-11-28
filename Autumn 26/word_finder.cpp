@@ -54,6 +54,16 @@ void search_seq(const std::string& s,  const std::vector<std::string>& words, in
 
 }
 
+//find in vector function
+int find(std::string s, const std::vector<std::string>& v){
+    int index = -1;
+    for (int i =0; i <v.size(); i++){
+        if (v[i] == s){
+            index = i;
+        }
+    }
+    return index;
+}
 
 
 
@@ -66,22 +76,44 @@ void find_words(
 ){
     //solution is the correclty formatted version with # 
     //not_found is the vector with all the words that are not in solution, but are in  vecotr words
-    std::vector<std::string> found;
+    std::vector<std::string> found, init_solution;
     std::string found_word, row, col;
     int found_index;
-    //Chek all rows
+    
+    //initalise a hashtag grid
+    int row_len = grid[0].size();
+    int col_len = grid.size();
+    for(int a=0; a<row_len; a++){
+        for (int b=0; a<col_len; b++){
+            solution[a] += "#";
+        }
+
+    }
+   
+    //Check all rows
     for(int i=0; i<grid.size();i++){
         get_row(i, grid, row);
         search_seq(row, words, found_index, found_word);
+        found.push_back(found_word);
     }
 
     //Check all columns
-    for(int i=0; i<grid.size();i++){
-        get_col(i, grid, col);
+    for(int j=0; j<grid.size();j++){
+        get_col(j, grid, col);
         search_seq(col, words, found_index, found_word);
+        found.push_back(found_word);
     }
- 
 
+    for(int k=0; k<words.size();k++){
+        int index = find(words[k], found);
+        if(index==-1){
+            not_found.push_back(words[k]);
+        }
+
+    }
+
+//formatting the solution
+// have the #### version and swap the appropriate ones out for the found words 
 }
 
 // 
@@ -106,7 +138,7 @@ void find_words(
     for(int i=0; i<solution.size();i++){
         std::cout<<solution[i]<<std::endl;
     }
-/*
+
     std::vector<std::string> expected_solution = {
         "#apple#",
         "##e####",
@@ -134,5 +166,5 @@ void find_words(
     for(int i = 0; i < not_found.size(); i++){
         std::cout << not_found[i] << std::endl;
     }
-*/
+
 } 
