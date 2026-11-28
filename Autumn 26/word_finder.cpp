@@ -33,7 +33,7 @@ void get_substr(const std::string& s, const int& len, const int& init_index, std
 
 
 //Search function
-void search_seq(const std::string& s, std::vector<std::string>& words, int& found_index ){
+void search_seq(const std::string& s,  const std::vector<std::string>& words, int& found_index, std::string& found ){
     //found_index will return the indices of where the found words are on each row
     // s is a row/column
     // Words contain the words
@@ -45,6 +45,7 @@ void search_seq(const std::string& s, std::vector<std::string>& words, int& foun
             get_substr(s, n, j, substr);
             if (substr == words[i]){
                 found_index = j;
+                found += (words[i]);
             }
         }
 
@@ -63,7 +64,22 @@ void find_words(
     std::vector<std::string>& solution,
     std::vector<std::string>& not_found
 ){
-    
+    //solution is the correclty formatted version with # 
+    //not_found is the vector with all the words that are not in solution, but are in  vecotr words
+    std::vector<std::string> found;
+    std::string found_word, row, col;
+    int found_index;
+    //Chek all rows
+    for(int i=0; i<grid.size();i++){
+        get_row(i, grid, row);
+        search_seq(row, words, found_index, found_word);
+    }
+
+    //Check all columns
+    for(int i=0; i<grid.size();i++){
+        get_col(i, grid, col);
+        search_seq(col, words, found_index, found_word);
+    }
  
 
 }
