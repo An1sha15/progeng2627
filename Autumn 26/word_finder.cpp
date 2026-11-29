@@ -3,9 +3,6 @@
 #include<vector>
 #include<fstream>
 
-//each row is an index of the vector 'grid' 
-//each column in the csame index of each string in the vector 'grid'
-
 
 // Get row of grid as a string
 void get_row(int r, const std::vector<std::string>& grid, std::string& out){
@@ -33,23 +30,23 @@ void get_substr(const std::string& s, const int& len, const int& init_index, std
 
 
 //Search function
-void search_seq(const std::string& s,  const std::vector<std::string>& words, int& found_index, std::string& found ){
+void search_seq(const std::string& s,  const std::vector<std::string>& words, std::vector<int>& found_indices, std::vector<std::string>& found ){
     //found_index will return the indices of where the found words are on each row
     // s is a row/column
     // Words contain the words
     std::string substr;
     for (int i = 0; i<words.size(); i++){
         int n = words[i].size();
-        for (int j=0; j<s.size(); j++){
-            substr.clear();
-            get_substr(s, n, j, substr);
-            if (substr == words[i]){
-                found_index = j;
-                found += (words[i]);
+        if (n<=s.size()){   // so the substring being taken doesn't go beyond the lenght of the row/col
+            for (int j=0; j<=(s.size() - n); j++){     //Subtract n becasue it is the rearranged condition that the index + length of subtring must be <= the lenght of s
+                substr.clear();
+                get_substr(s, n, j, substr);
+                if (substr == words[i]){
+                    found_indices.push_back(j);
+                    found.push_back(words[i]);
+                }
             }
         }
-
-
     }
 
 }
@@ -66,8 +63,7 @@ int find(std::string s, const std::vector<std::string>& v){
 }
 
 
-
-
+//Find the words - overall function
 void find_words(
     const std::vector<std::string>& grid, 
     const std::vector<std::string>& words,
@@ -76,34 +72,67 @@ void find_words(
 ){
     //solution is the correclty formatted version with # 
     //not_found is the vector with all the words that are not in solution, but are in  vecotr words
-    std::vector<std::string> found, init_solution;
-    std::string found_word, row, col;
-    int found_index;
+    std::vector<std::string> found;
+    std::string row, col;
+    std::vector<int> found_indices;
     
     //initalise a hashtag grid
     int row_len = grid[0].size();
     int col_len = grid.size();
-    for(int a=0; a<row_len; a++){
-        for (int b=0; a<col_len; b++){
-            solution[a] += "#";
-        }
 
+    for(int a=0; a<col_len; a++){
+        std::string row;
+        for (int b=0; b<row_len; b++){
+            row.push_back('#');
+        }
+        solution.push_back(row);
     }
    
     //Check all rows
-    for(int i=0; i<grid.size();i++){
+    for(int i=0; i<col_len;i++){
         get_row(i, grid, row);
-        search_seq(row, words, found_index, found_word);
-        found.push_back(found_word);
+        search_seq(row, words, found_indices, found);
+
+       
+
+        //formatting horizontally
+        for (int j=0; j<found.size();j++){
+            for(int k=0; k<found[j].size();k++){
+                solution[i][found_indices[j]+k] = found[j][k];    
+                //found_indices in the line above gives the column where the word starts
+
+            }
+   
+        }
+
+        found.clear();
+        found_indices.clear();
+        row.clear();
     }
 
     //Check all columns
-    for(int j=0; j<grid.size();j++){
-        get_col(j, grid, col);
-        search_seq(col, words, found_index, found_word);
-        found.push_back(found_word);
+    for(int i=0; i<row_len;i++){
+        get_col(i, grid, col);
+        search_seq(col, words, found_indices, found);
+  
+
+        //Formatting vertically 
+        for (int j=0; j<found.size();j++){
+            for(int k=0; k<found[j].size();k++){
+                solution[found_indices[j]+k][i] = found[j][k];    
+                //found_indices in the line above gives the row where the word starts
+
+            }
+   
+        }
+
+
+        col.clear();
+        found.clear();
+        found_indices.clear();
     }
 
+    //not found vector
     for(int k=0; k<words.size();k++){
         int index = find(words[k], found);
         if(index==-1){
@@ -112,13 +141,12 @@ void find_words(
 
     }
 
-//formatting the solution
-// have the #### version and swap the appropriate ones out for the found words 
+
 }
 
-// 
-// EXAMPLE MAIN - REWRITE LATER
 
+
+// EXAMPLE MAIN - REWRITE LATER
    int main(){
 
     std::vector<std::string> grid = {
