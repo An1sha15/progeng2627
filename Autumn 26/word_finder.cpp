@@ -157,15 +157,15 @@ void find_words(
    int main(){
 
     std::vector<std::string> grid = {
-        "xappleg",
-        "dzeazkg",
-        "zwazzbx",
-        "dxnqzoy",
-        "qyueytp",
-        "pythtyg"
+        "xapplegbot",
+        "dzeazkgasd",
+        "zwazztxagd",
+        "dxnqzayjse",
+        "qyueynppot",
+        "pythtygqwe"
     };
 
-    std::vector<std::string> words = {"peanut", "bot", "mango", "apple", "cinnamon"};
+    std::vector<std::string> words = {"peanut", "bot", "mango", "apple", "cinnamon", "tan","pot", "sow", "hello", "food"};
     std::vector<std::string> solution;
     std::vector<std::string> not_found;
 
@@ -175,12 +175,12 @@ void find_words(
     }
 
     std::vector<std::string> expected_solution = {
-        "#apple#",
-        "##e####",
-        "##a##b#",
-        "##n##o#",
-        "##u##t#",
-        "##t####"
+        "#apple#bot",
+        "##e#######",
+        "##a##t####",
+        "##n##a##s#",
+        "##u##a#pot",
+        "##t#####w#"
     };
 
     std::vector<std::string> expected_not_found = {"mango", "cinnamon"};
