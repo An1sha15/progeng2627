@@ -28,7 +28,6 @@ void get_substr(const std::string& s, const int& len, const int& init_index, std
     }
 }
 
-
 //Search function
 void search_seq(const std::string& s,  const std::vector<std::string>& words, std::vector<int>& found_indices, std::vector<std::string>& found ){
     //found_index will return the indices of where the found words are on each row
@@ -51,7 +50,7 @@ void search_seq(const std::string& s,  const std::vector<std::string>& words, st
 
 }
 
-//find in vector function
+//find item in vector function
 int find(std::string s, const std::vector<std::string>& v){
     int index = -1;
     for (int i =0; i <v.size(); i++){
@@ -70,7 +69,7 @@ void copy(const std::vector<std::string>& vin, std::vector<std::string>& vout){
 }
 
 
-//Find the words - overall function
+//Find the words and format them
 void find_words(
     const std::vector<std::string>& grid, 
     const std::vector<std::string>& words,
@@ -151,7 +150,7 @@ void find_words(
 
 }
 
-
+// Note for later: put the fomratting in a separate function for easier readability.
 
 // EXAMPLE MAIN - REWRITE LATER
    int main(){
