@@ -62,6 +62,13 @@ int find(std::string s, const std::vector<std::string>& v){
     return index;
 }
 
+//Copy one vector into another 
+void copy(const std::vector<std::string>& vin, std::vector<std::string>& vout){
+    for (int i = 0; i<vin.size();i++){
+        vout.push_back(vin[i]);
+    }
+}
+
 
 //Find the words - overall function
 void find_words(
@@ -72,7 +79,7 @@ void find_words(
 ){
     //solution is the correclty formatted version with # 
     //not_found is the vector with all the words that are not in solution, but are in  vecotr words
-    std::vector<std::string> found;
+    std::vector<std::string> found, all_found_words;
     std::string row, col;
     std::vector<int> found_indices;
     
@@ -92,6 +99,7 @@ void find_words(
     for(int i=0; i<col_len;i++){
         get_row(i, grid, row);
         search_seq(row, words, found_indices, found);
+        copy(found, all_found_words);
 
        
 
@@ -114,13 +122,13 @@ void find_words(
     for(int i=0; i<row_len;i++){
         get_col(i, grid, col);
         search_seq(col, words, found_indices, found);
-  
+        copy(found, all_found_words);
 
         //Formatting vertically 
         for (int j=0; j<found.size();j++){
             for(int k=0; k<found[j].size();k++){
                 solution[found_indices[j]+k][i] = found[j][k];    
-                //found_indices in the line above gives the row where the word starts
+                
 
             }
    
@@ -134,13 +142,12 @@ void find_words(
 
     //not found vector
     for(int k=0; k<words.size();k++){
-        int index = find(words[k], found);
+        int index = find(words[k], all_found_words);
         if(index==-1){
             not_found.push_back(words[k]);
         }
 
     }
-
 
 }
 
