@@ -26,7 +26,6 @@ int twod_to_oned(int row, int col, int rowlen){
 }
 
 
-//DONE
 // function mfind
 // takes in input:               
 // - a vector of integers v         
@@ -48,7 +47,7 @@ int mfind(int n, const std::vector<int>& v){
     return index;
 }
 
-//DONE
+
 // function check_sequence
 // takes in input:
 // - a vector of integers v
@@ -70,7 +69,7 @@ bool check_sequence(const std::vector<int>& v){
  
 }
 
-//DONE
+
 // function get_row
 // takes in input:
 // - a row index r
@@ -122,27 +121,16 @@ void get_col(int c, const std::vector<int>& in, std::vector<int>& out){
 // note that this function must (meaningfully) use function twod_to_oned
 void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
 
-    //if sub 0, row = 0, 1; col = 0, 1
-    //if sub 1; row = 0,1; col = 2,3
-    //if subs 2, row = 2,3; col =0,1
-    //if subs 3, row = 2,3; col = 2,3
+ 
     // The number of subsqaures in a row must be equal to the side length of a subsqaure (due to square relationship)
-    // 
-    // to find a subsqaure:
+
+    // To find a subsqaure:
     // first locate which row and column im starting the for loop from. 
     // Then do nested for loops,  starting row (starting col; starting col + j)... while j<subsqaure side length
     // go onto next row and repeat. (i.e j offsets the starting column for each row and i will offset the starting row)
 
-    //How to find starting starting rwo and column
-    // FOR WORKING DELETE LATER
-    // subs      init_row      init_col
-    // 0            0             0
-    // 1            0             2
-    // 2            2             0
-    // 3            2             2
     // init_row uses int div
     // init_col uses modulo div
-    // and then times by 2?? or subsq square side length?
 
     int subs_side_len = sqrt(sqrt(in.size()));
     int side_len = sqrt(in.size());
