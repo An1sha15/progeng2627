@@ -153,33 +153,37 @@ void find_words(
    int main(){
 
     std::vector<std::string> grid = {
-        "xapplegbot",
-        "dzeazkgasd",
-        "zwazztxagd",
-        "dxnqzayjse",
-        "qyueynppot",
-        "pythtygqwe"
+        "ahatecapij",
+        "cmspekfcnk",
+        "oskwpfmejc",
+        "laksocksyo",
+        "lpqokchwna",
+        "ahwnixkaut",
+        "raileuvbds",
+        "nownadsjdj"
     };
 
-    std::vector<std::string> words = {"peanut", "bot", "mango", "apple", "cinnamon", "tan","pot", "sow", "hello", "food"};
+    std::vector<std::string> words = {"socks","ask", "collar", "rail", "skirts", "hat", "cap", "coats", "bag"};
     std::vector<std::string> solution;
     std::vector<std::string> not_found;
 
     find_words(grid, words, solution, not_found); 
-    for(int i=0; i<solution.size();i++){
-        std::cout<<solution[i]<<std::endl;
-    }
+ 
 
     std::vector<std::string> expected_solution = {
-        "#apple#bot",
-        "##e#######",
-        "##a##t####",
-        "##n##a##s#",
-        "##u##a#pot",
-        "##t#####w#"
+        "#hat#cap##",
+        "c#s#######",
+        "o#k######c",
+        "l##socks#o",
+        "l########a",
+        "a########t",
+        "rail#####s",
+        "##########",
+
+   
     };
 
-    std::vector<std::string> expected_not_found = {"mango", "cinnamon"};
+    std::vector<std::string> expected_not_found = {"skirts", "bag"};
 
 
     //testing each function individually for debuggin purposes
@@ -187,7 +191,7 @@ void find_words(
     //test get_row
     std::string row;
     get_row(0,grid,row);
-    if(row == "xapplegbot"){
+    if(row == "ahatecapij"){
         std::cout<<"get_row works" <<std::endl;
     }
     else{
@@ -197,7 +201,7 @@ void find_words(
     //test get_col
     std::string col;
     get_col(0,grid,col);
-    if(col == "xdzdqp"){
+    if(col == "acollarn"){
         std::cout<<"get_col works" <<std::endl;
     }
     else{
