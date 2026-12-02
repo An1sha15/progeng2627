@@ -166,8 +166,6 @@ void find_words(
     std::vector<std::string> words = {"socks","ask", "collar", "rail", "skirts", "hat", "cap", "coats", "bag"};
     std::vector<std::string> solution;
     std::vector<std::string> not_found;
-
-    find_words(grid, words, solution, not_found); 
  
 
     std::vector<std::string> expected_solution = {
@@ -184,6 +182,9 @@ void find_words(
     };
 
     std::vector<std::string> expected_not_found = {"skirts", "bag"};
+
+    //Run the function to find the words in the grid
+    find_words(grid, words, solution, not_found); 
 
 
     //testing each function individually for debuggin purposes
@@ -210,7 +211,7 @@ void find_words(
 
     //test get_substr
     std::string substr;
-    get_substr("programming", 6,2, substr);
+    get_substr("programming", 6,2, substr);    //string, length, starting index, output substring
     if(substr == "ogramm"){
         std::cout<<"get_substr works" <<std::endl;
     }
@@ -219,19 +220,21 @@ void find_words(
         std::cout<<substr<<std::endl;
     }
     
-
+    //Outputs if the word_finder function works as expected
     if( (solution == expected_solution) && (not_found == expected_not_found) ){
-        std::cout << "test passed" << std::endl;
+        std::cout << "word_finder function works" << std::endl;
     }
     else{
-        std::cout << "test failed" << std::endl;
+        std::cout << "word_finder function doesn't work" << std::endl;
     }
 
+    //Ouput the solution
     std::cout << "solution:" << std::endl;
     for(int i = 0; i < solution.size(); i++){
         std::cout << solution[i] << std::endl;
     }
 
+    //output the not found words
     std::cout << "not found:" << std::endl;
     for(int i = 0; i < not_found.size(); i++){
         std::cout << not_found[i] << std::endl;
