@@ -107,9 +107,7 @@ void find_words(
             for(int k=0; k<found[j].size();k++){
                 solution[i][found_indices[j]+k] = found[j][k];    
                 //found_indices in the line above gives the column where the word starts
-
             }
-   
         }
 
         found.clear();
@@ -150,9 +148,8 @@ void find_words(
 
 }
 
-// Note for later: put the fomratting in a separate function for easier readability.
 
-// EXAMPLE MAIN - REWRITE LATER
+// Main - testing the word_finder
    int main(){
 
     std::vector<std::string> grid = {
