@@ -198,4 +198,38 @@ void find_words(
         std::cout << not_found[i] << std::endl;
     }
 
+    //testing each function individually for debuggin purposes
+
+    //test get_row
+    std::string row;
+    get_row(0,grid,row);
+    if(row == "xapplegbot"){
+        std::cout<<"get_row works" <<std::endl;
+    }
+    else{
+        std::cout<<"get_row doesn't work" <<std::endl;
+    }
+    
+    //test get_col
+    std::string col;
+    get_col(0,grid,col);
+    if(col == "xdzdqp"){
+        std::cout<<"get_col works" <<std::endl;
+    }
+    else{
+        std::cout<<"get_col doesn't work" <<std::endl;
+    }
+    
+    //test get_substr
+    std::string substr;
+    get_substr("programming", 2,6, substr);
+    if(substr == "ogramm"){
+        std::cout<<"get_substr works" <<std::endl;
+    }
+    else{
+        std::cout<<"get_substr doesn't work" <<std::endl;
+    }
+    
+ 
+
 } 
