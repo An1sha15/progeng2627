@@ -181,22 +181,6 @@ void find_words(
 
     std::vector<std::string> expected_not_found = {"mango", "cinnamon"};
 
-    if( (solution == expected_solution) && (not_found == expected_not_found) ){
-        std::cout << "test passed" << std::endl;
-    }
-    else{
-        std::cout << "test failed" << std::endl;
-    }
-
-    std::cout << "solution:" << std::endl;
-    for(int i = 0; i < solution.size(); i++){
-        std::cout << solution[i] << std::endl;
-    }
-
-    std::cout << "not found:" << std::endl;
-    for(int i = 0; i < not_found.size(); i++){
-        std::cout << not_found[i] << std::endl;
-    }
 
     //testing each function individually for debuggin purposes
 
@@ -219,17 +203,37 @@ void find_words(
     else{
         std::cout<<"get_col doesn't work" <<std::endl;
     }
-    
+
     //test get_substr
     std::string substr;
-    get_substr("programming", 2,6, substr);
+    get_substr("programming", 6,2, substr);
     if(substr == "ogramm"){
         std::cout<<"get_substr works" <<std::endl;
     }
     else{
         std::cout<<"get_substr doesn't work" <<std::endl;
+        std::cout<<substr<<std::endl;
     }
     
+
+    if( (solution == expected_solution) && (not_found == expected_not_found) ){
+        std::cout << "test passed" << std::endl;
+    }
+    else{
+        std::cout << "test failed" << std::endl;
+    }
+
+    std::cout << "solution:" << std::endl;
+    for(int i = 0; i < solution.size(); i++){
+        std::cout << solution[i] << std::endl;
+    }
+
+    std::cout << "not found:" << std::endl;
+    for(int i = 0; i < not_found.size(); i++){
+        std::cout << not_found[i] << std::endl;
+    }
+
+
  
 
 } 
