@@ -93,7 +93,7 @@ void get_row(int r, const std::vector<int>& in, std::vector<int>& out){
 }
 
 
-//DONE
+
 // function get_col
 // like get_row but for columns
 // for example: 
@@ -110,7 +110,7 @@ void get_col(int c, const std::vector<int>& in, std::vector<int>& out){
 
 
 
-// DONE - DELETE SOME OF THE COMMENTS THOUGH!!!
+
 // function get_subsq
 // like the two functions above but for subsquares
 // we consider subsquares to be indexed from left to right
@@ -125,11 +125,6 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
 
  
     // The number of subsqaures in a row must be equal to the side length of a subsqaure (due to square relationship)
-
-    // To find a subsqaure:
-    // first locate which row and column im starting the for loop from. 
-    // Then do nested for loops,  starting row (starting col; starting col + j)... while j<subsqaure side length
-    // go onto next row and repeat. (i.e j offsets the starting column for each row and i will offset the starting row)
 
     // init_row uses int div
     // init_col uses modulo div
