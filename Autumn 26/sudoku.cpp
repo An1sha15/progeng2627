@@ -37,6 +37,8 @@ int twod_to_oned(int row, int col, int rowlen){
 // v: 3 2 5; n: 2 | return: 1
 // v: 3 1 2; n: -6 | return: -1
 // v: 1 1 -12 1 5; n: 5 | return: 4
+///this version finds the last occurence on n in the vecotr, not the first, 
+//for the first occruence, i could return the index inside the if statement so the loops stops, probably better for efficiency.
 int mfind(int n, const std::vector<int>& v){
     int index = -1;
     for (int i =0; i <v.size(); i++){
