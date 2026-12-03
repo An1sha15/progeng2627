@@ -6,7 +6,7 @@
 
 // Get row of grid as a string
 void get_row(int r, const std::vector<std::string>& grid, std::string& out){
-    int len = grid[0].size();
+    int len = grid[0].size(); //num of columns (=length of row) is the lenght of each word
     for (int i=0; i<len; i++){
         out += (grid[r][i]);
     }
@@ -14,7 +14,7 @@ void get_row(int r, const std::vector<std::string>& grid, std::string& out){
 
 // Get column of grid as a stirng
 void get_col(int c, const std::vector<std::string>& grid, std::string& out){
-    int len = grid.size();      //num of rows must be num of strings
+    int len = grid.size();      //num of rows (=length of a column) must be num of strings
     for (int i=0; i<len; i++){
         out += (grid[i][c]);
     }
@@ -37,7 +37,7 @@ void search_seq(const std::string& s,  const std::vector<std::string>& words, st
     for (int i = 0; i<words.size(); i++){
         int n = words[i].size();
         if (n<=s.size()){   // so the substring being taken doesn't go beyond the lenght of the row/col
-            for (int j=0; j<=(s.size() - n); j++){     //Subtract n becasue it is the rearranged condition that the index + length of subtring must be <= the lenght of s
+            for (int j=0; j<=(s.size() - n); j++){     //Subtract n becasue it is the rearranged condition that the starting index + length of subtring must be <= the lenght of s
                 substr.clear();
                 get_substr(s, n, j, substr);
                 if (substr == words[i]){
