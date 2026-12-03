@@ -83,7 +83,7 @@ bool check_sequence(const std::vector<int>& v){
 // r: 3; in: 1 2 3 4 4 1 2 76 4 4 4 1 9 4 1 -7 | out: 9 4 1 -7
 // note that this function must (meaningfully) use function twod_to_oned
 void get_row(int r, const std::vector<int>& in, std::vector<int>& out){
-    //so i'd take the sqrt of the length of the sudoku vector and  that is the side_len input for 2D->1D func. col number would go from 0 to side_len since it should be a square 
+    //take the sqrt of the length of the sudoku vector andthat is the side_len input for 2D->1D func. col number would go from 0 to side_len since it should be a square 
     int side_len  = sqrt(in.size());
     for (int i =0; i < side_len; i++){
         int index = twod_to_oned(r, i,side_len);
