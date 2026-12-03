@@ -132,7 +132,7 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
     int subs_side_len = sqrt(sqrt(in.size()));
     int side_len = sqrt(in.size());
     int init_row = ((subs/subs_side_len)*subs_side_len);
-     //number of subsqaures per row = side length of subsquares so i have saved using anohter variable here although technically my intention is to int divide by the number of subsqaures per row
+     //number of subsqaures per row = side length of subsquares 
     int init_col = ((subs%subs_side_len)*subs_side_len);
 
     for (int i = 0; i<subs_side_len; i++){
